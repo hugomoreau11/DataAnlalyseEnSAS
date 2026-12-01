@@ -1,0 +1,681 @@
+                                                   The Jenner System               10:27 Tuesday, December 1, 2026     1
+
+                                --------------------------------------------------------
+                                |                            |    pib     |  energie   |
+                                |                            |------------+------------|
+                                |                            |    Mean    |    Mean    |
+                                |----------------------------+------------+------------|
+                                |zone                        |            |            |
+                                |----------------------------|            |            |
+                                |Africa                      |       54.78|      196.86|
+                                |----------------------------+------------+------------|
+                                |Asia Pacific                |      368.74|     1667.97|
+                                |----------------------------+------------+------------|
+                                |CIS                         |      137.06|      318.39|
+                                |----------------------------+------------+------------|
+                                |Europe                      |       60.17|      659.52|
+                                |----------------------------+------------+------------|
+                                |Middle East                 |      106.29|      316.59|
+                                |----------------------------+------------+------------|
+                                |North America               |      924.26|     6824.46|
+                                |----------------------------+------------+------------|
+                                |S. & Cent. America          |       74.53|      527.32|
+                                --------------------------------------------------------
+
+                                                   The Jenner System               10:27 Tuesday, December 1, 2026     2
+
+                                                  The MEANS Procedure
+
+                                                          N
+                                zone                    Obs    Variable            Mean
+                                -------------------------------------------------------
+                                Africa                    3    pib           54.7808187
+                                                               energie      196.8597133
+
+                                Asia Pacific             15    pib          368.7355334
+                                                               energie     1667.9737691
+
+                                CIS                       7    pib          137.0559001
+                                                               energie      318.3908233
+
+                                Europe                   32    pib           60.1654335
+                                                               energie      659.5166681
+
+                                Middle East               8    pib          106.2868534
+                                                               energie      316.5928294
+
+                                North America             3    pib          924.2649532
+                                                               energie     6824.4568471
+
+                                S. & Cent. America        7    pib           74.5326242
+                                                               energie      527.3248461
+                                -------------------------------------------------------
+
+                                                   The Jenner System               10:27 Tuesday, December 1, 2026     3
+
+
+                                                 The FASTCLUS Procedure
+                            Replace=FULL  Radius=0  Maxclusters=3  Maxiter=10  Converge=0.02                            
+
+                                                     Initial Seeds                                                      
+
+Cluster               pib        energie
+----------------------------------------
+1              2.32286755    10.92692332
+2           2234.85192126 17304.98427940
+3           3132.17682880 10161.01275887
+
+Minimum Distance Between Initial Seeds = 7200.105629
+
+                                                   Iteration History                                                    
+
+Iteration     Criterion          1          2          3
+                        Relative Change in Cluster Seeds
+1              792.2825     0.0806          0     0.3345
+2              623.5190          0          0          0
+
+Convergence criterion is satisfied.
+
+Criterion Based on Final Seeds = 623.5190
+
+                                                    Cluster Summary                                                     
+
+Cluster  Frequency     RMS Std  Maximum Distance   Nearest   Centroid
+                     Deviation         from Seed   Cluster   Distance
+---------------------------------------------------------------------
+1               72    573.5843         3290.8759         3  7763.1553
+2                1           .            0.0000         3  9156.9172
+3                2   2408.1682         2408.1682         1  7763.1553
+
+                                                Statistics for Variables                                                
+
+Variable        Total STD   Within STD    R-Squared  RSQ/(1-RSQ)
+----------------------------------------------------------------
+pib             448.09196    261.45997     0.668734     2.018722
+energie        2422.35961    861.15542     0.877034     7.132300
+OVER-ALL       1741.92601    636.37645     0.870142     6.700704
+
+Pseudo F Statistic = 241.23
+Approximate Expected Over-All R-Squared = 0.86784
+Cubic Clustering Criterion = 0.128
+WARNING: The two values above are invalid for correlated variables.
+
+                                                     Cluster Means                                                      
+
+Cluster               pib        energie
+----------------------------------------
+1             95.85300640   583.59050224
+2           2234.85192126 17304.98427940
+3           1794.30515192  8158.67073972
+
+                                              Cluster Standard Deviations                                               
+
+Cluster               pib        energie
+----------------------------------------
+1           137.493328316  799.433218476
+2                       .              .
+3          1892.036270163 2831.739239986
+
+                                                   The Jenner System               10:27 Tuesday, December 1, 2026     4
+
+
+                                                 The FASTCLUS Procedure
+                            Replace=FULL  Radius=0  Maxclusters=3  Maxiter=10  Converge=0.02                            
+
+                                                     Initial Seeds                                                      
+
+Cluster               pib        energie
+----------------------------------------
+1             -0.37345499    -0.41183713
+2              4.60884604     6.72750639
+3              6.61139236     3.77832762
+
+Minimum Distance Between Initial Seeds = 3.564807
+
+                                                   Iteration History                                                    
+
+Iteration     Criterion          1          2          3
+                        Relative Change in Cluster Seeds
+1                0.4400     0.0972          0          0
+2                0.3677          0          0          0
+
+Convergence criterion is satisfied.
+
+Criterion Based on Final Seeds = 0.3677
+
+                                                    Cluster Summary                                                     
+
+Cluster  Frequency     RMS Std  Maximum Distance   Nearest   Centroid
+                     Deviation         from Seed   Cluster   Distance
+---------------------------------------------------------------------
+1               73      0.3752            2.4038         3     7.8199
+2                1           .            0.0000         3     3.5648
+3                1           .            0.0000         2     3.5648
+
+                                                Statistics for Variables                                                
+
+Variable        Total STD   Within STD    R-Squared  RSQ/(1-RSQ)
+----------------------------------------------------------------
+pib               1.00000      0.31893     0.901034     9.104517
+energie           1.00000      0.42415     0.824960     4.712986
+OVER-ALL          1.00000      0.37524     0.862997     6.299125
+
+Pseudo F Statistic = 226.77
+Approximate Expected Over-All R-Squared = 0.68372
+Cubic Clustering Criterion = 11.414
+WARNING: The two values above are invalid for correlated variables.
+
+                                                     Cluster Means                                                      
+
+Cluster               pib        energie
+----------------------------------------
+1             -0.15370190    -0.14391553
+2              4.60884604     6.72750639
+3              6.61139236     3.77832762
+
+                                              Cluster Standard Deviations                                               
+
+Cluster               pib        energie
+----------------------------------------
+1             0.318927398    0.424148583
+2                       .              .
+3                       .              .
+
+                                                   The Jenner System               10:27 Tuesday, December 1, 2026     5
+
+                                                 The CLUSTER Procedure
+                                        Ward's Minimum Variance Cluster Analysis
+
+                                          Eigenvalues of the Covariance Matrix
+
+                                      Eigenvalue      Difference    Proportion    Cumulative
+
+                             1  6022725.56342118  5976838.66078362        0.9924        0.9924
+                               2  45886.90263756                        0.0076        1.0000
+
+                                                    Cluster History
+
+   NCL    --------Clusters Joined--------    FREQ    SPRSQ      RSQ    Distance
+
+    74    Denmark           Ireland         2    0.0000    1.0000        3.4
+    73    Cyprus            Estonia         2    0.0000    1.0000        4.1
+    72    Croatia           Luxembou        2    0.0000    1.0000        4.3
+    71    Belarus           Bulgaria        2    0.0000    1.0000        4.7
+    70    Lithuani          Slovenia        2    0.0000    1.0000        5.7
+    69    CL73              Latvia          3    0.0000    1.0000        5.9
+    68    Iceland           Macedoni        2    0.0000    1.0000        6.8
+    67    Azerbaij          CL71            3    0.0000    1.0000        8.7
+    66    Greece            Portugal        2    0.0000    1.0000        9.9
+    65    Ecuador           Sri Lank        2    0.0000    1.0000       10.2
+    64    Banglade          New Zeal        2    0.0000    1.0000         11
+    63    Morocco           Slovakia        2    0.0000    1.0000       11.7
+    62    Algeria           Iraq            2    0.0000    1.0000       13.5
+    61    Oman              Uzbekist        2    0.0000    1.0000       16.3
+    60    Chile             Finland         2    0.0000    1.0000       16.5
+    59    Czech Re          CL66            3    0.0000    1.0000         17
+    58    Peru              Romania         2    0.0000    1.0000       17.5
+    57    CL69              Trinidad        4    0.0000    1.0000         18
+    56    Israel            Philippi        2    0.0000    1.0000       18.4
+    55    CL72              CL70            4    0.0000    1.0000       19.1
+    54    CL57              CL68            6    0.0000    1.0000       19.8
+    53    Qatar             Vietnam         2    0.0000    1.0000       21.3
+    52    Hungary           Kuwait          2    0.0000    1.0000       21.5
+    51    CL62              Kazakhst        3    0.0000    1.0000         22
+    50    CL67              CL55            7    0.0000    1.0000       23.7
+    49    Malaysia          United A        2    0.0000    1.0000       24.6
+    48    Egypt             Pakistan        2    0.0000    1.0000       32.7
+    47    CL61              Turkmeni        3    0.0000    1.0000         33
+    46    Colombia          CL74            3    0.0000    1.0000       35.5
+    45    CL60              CL59            5    0.0000    1.0000       36.1
+    44    CL64              CL58            4    0.0000    1.0000       36.4
+    43    CL65              CL63            4    0.0000    1.0000       41.6
+    42    Argentin          Norway          2    0.0000    1.0000       44.1
+    41    CL51              CL53            5    0.0000    1.0000       45.4
+    40    CL50              CL47           10    0.0000    1.0000       48.2
+    39    Belgium           Sweden          2    0.0000    1.0000       49.8
+    38    CL42              Austria         3    0.0000    1.0000       56.7
+    37    CL56              Singapor        3    0.0000    1.0000         61
+    36    CL49              Thailand        3    0.0000    1.0000       61.9
+    35    CL52              Ukraine         3    0.0000    1.0000       62.4
+    34    CL41              CL44            9    0.0000    1.0000       65.8
+    33    France            United K        2    0.0000    0.9999       68.5
+    32    CL39              Poland          3    0.0000    0.9999       76.3
+    31    Mexico            Turkey          2    0.0000    0.9999         85
+    30    CL48              CL37            5    0.0000    0.9999       90.6
+    29    CL43              CL35            7    0.0000    0.9999       96.4
+    28    CL45              CL30           10    0.0000    0.9999      104.9
+    27    CL40              CL54           16    0.0000    0.9999      106.8
+    26    CL32              Switzerl        4    0.0000    0.9999      117.6
+    25    Iran              Saudi Ar        2    0.0000    0.9999      121.4
+    24    Australi          Spain           2    0.0000    0.9998      133.5
+    23    CL38              CL36            6    0.0000    0.9998      151.3
+    22    CL23              CL46            9    0.0000    0.9998      172.7
+    21    Indonesi          CL31            3    0.0000    0.9997      178.7
+    20    CL24              South Ko        3    0.0001    0.9997      212.6
+    19    Brazil            Italy           2    0.0001    0.9996      216.9
+    18    CL34              CL29           16    0.0001    0.9996      217.3
+    17    CL26              CL25            6    0.0001    0.9995      349.4
+    16    CL21              Netherla        4    0.0001    0.9993        354
+    15    CL18              CL28           26    0.0002    0.9991        384
+    14    CL19              Canada          3    0.0002    0.9990      387.1
+    13    CL20              CL16            7    0.0003    0.9987      533.6
+    12    CL22              CL17           15    0.0003    0.9983      552.7
+    11    CL33              India           3    0.0005    0.9978      664.9
+    10    CL15              CL27           42    0.0006    0.9973      707.2
+     9    CL14              Russia          4    0.0006    0.9967      730.6
+     8    CL11              Germany         4    0.0020    0.9946     1350.7
+     7    CL10              CL12           57    0.0029    0.9917     1624.9
+     6    CL13              CL9            11    0.0034    0.9884       1736
+     5    CL6               CL8            15    0.0153    0.9731     3703.6
+     4    China             Japan           2    0.0258    0.9473     4816.3
+     3    CL7               CL5            72    0.0771    0.8701     8322.2
+     2    CL4               United S        3    0.1245    0.7457    10573.5
+     1    CL3               CL2            75    0.7457    0.0000      25879
+
+                                                   The Jenner System               10:27 Tuesday, December 1, 2026     6
+
+
+                                      Cluster Dendrogram
+
+Azerbaijan            .-----------------X------------------------------X
+                                        |                              |
+Belarus               .---------X       |                              |
+                                X-------X------------------------------X
+Bulgaria              .---------X       X                              |
+                                                                       |
+Croatia               .--------X                             X         |
+                               X-----------------------------X         |
+Luxembourg            .--------X                             |         |
+                                                             X---------X
+Lithuania             .-----------X                          |         |
+                                  X--------------------------X         |
+Slovenia              .-----------X                          X         X
+                      
+Algeria               
+                      
+Argentina             
+                      
+Australia             
+                      
+Austria               
+                      
+Bangladesh            
+                      
+Belgium               
+                      
+Brazil                
+                      
+Canada                
+                      
+Chile                 
+                      
+China                 
+                      
+Colombia              
+                      
+Cyprus                
+                      
+Czech Republic        
+                      
+Denmark               
+                      
+Ecuador               
+                      
+Egypt                 
+                      
+Estonia               
+                      
+Finland               
+                      
+France                
+                      
+Germany               
+                      
+Greece                
+                      
+Hungary               
+                      
+Iceland               
+                      
+India                 
+                      
+Indonesia             
+                      
+Iran                  
+                      
+Iraq                  
+                      
+Ireland               
+                      
+Israel                
+                      
+Italy                 
+                      
+Japan                 
+                      
+Kazakhstan            
+                      
+Kuwait                
+                      
+Latvia                
+                      
+Macedonia             
+                      
+Malaysia              
+                      
+Mexico                
+                      
+Morocco               
+                      
+Netherlands           
+                      
+New Zealand           
+                      
+Norway                
+                      
+Oman                  
+                      
+Pakistan              
+                      
+Peru                  
+                      
+Philippines           
+                      
+Poland                
+                      
+Portugal              
+                      
+Qatar                 
+                      
+Romania               
+                      
+Russia                
+                      
+Saudi Arabia          
+                      
+Singapore             
+                      
+Slovakia              
+                      
+South Korea           
+                      
+Spain                 
+                      
+Sri Lanka             
+                      
+Sweden                
+                      
+Switzerland           
+                      
+Thailand              
+                      
+Trinidad and Tobago   
+                      
+Turkey                
+                      
+Turkmenistan          
+                      
+Ukraine               
+                      
+United Arab Emirates  
+                      
+United Kingdom        
+                      
+United States         
+                      
+Uzbekistan            
+                      
+Vietnam               
+
+                      |    .    |    .    |    .    |    .    |    .   |
+                      0                                          23.7445
+                                        Merge Distance                  
+                                                   The Jenner System               10:27 Tuesday, December 1, 2026     7
+
+                                                 The CLUSTER Procedure
+                                        Ward's Minimum Variance Cluster Analysis
+
+                                          Eigenvalues of the Covariance Matrix
+
+                                      Eigenvalue      Difference    Proportion    Cumulative
+
+                               1      1.87488924      1.74977848        0.9374        0.9374
+                               2      0.12511076                        0.0626        1.0000
+
+                                                    Cluster History
+
+   NCL    --------Clusters Joined--------    FREQ    SPRSQ      RSQ    Distance
+
+    74    Lithuani          Slovenia        2    0.0000    1.0000          0
+    73    Cyprus            Latvia          2    0.0000    1.0000          0
+    72    Denmark           Ireland         2    0.0000    1.0000          0
+    71    Estonia           Iceland         2    0.0000    1.0000          0
+    70    Finland           Greece          2    0.0000    1.0000          0
+    69    Croatia           CL74            3    0.0000    1.0000          0
+    68    CL70              Portugal        3    0.0000    1.0000          0
+    67    Ecuador           Slovakia        2    0.0000    1.0000          0
+    66    CL73              Macedoni        3    0.0000    1.0000          0
+    65    CL69              Luxembou        4    0.0000    1.0000          0
+    64    Belarus           Bulgaria        2    0.0000    1.0000          0
+    63    Algeria           Iraq            2    0.0000    1.0000          0
+    62    CL66              CL71            5    0.0000    1.0000          0
+    61    New Zeal          Peru            2    0.0000    1.0000          0
+    60    CL67              Morocco         3    0.0000    1.0000          0
+    59    CL65              Sri Lank        5    0.0000    1.0000          0
+    58    Banglade          Romania         2    0.0000    1.0000          0
+    57    Oman              Turkmeni        2    0.0000    1.0000          0
+    56    Chile             Czech Re        2    0.0000    1.0000          0
+    55    CL63              Qatar           3    0.0000    1.0000          0
+    54    Azerbaij          Trinidad        2    0.0000    1.0000          0
+    53    Hungary           CL61            3    0.0000    1.0000          0
+    52    Egypt             Singapor        2    0.0000    1.0000          0
+    51    Kazakhst          Vietnam         2    0.0000    1.0000          0
+    50    CL54              CL64            4    0.0000    1.0000          0
+    49    Malaysia          United A        2    0.0000    1.0000          0
+    48    CL56              Philippi        3    0.0000    1.0000          0
+    47    CL68              Israel          4    0.0000    1.0000          0
+    46    Belgium           Sweden          2    0.0000    1.0000          0
+    45    Austria           Colombia        2    0.0000    1.0000          0
+    44    Kuwait            Uzbekist        2    0.0000    1.0000          0
+    43    CL52              Pakistan        3    0.0000    1.0000          0
+    42    CL58              CL53            5    0.0000    1.0000          0
+    41    CL59              CL62           10    0.0000    1.0000          0
+    40    CL51              Ukraine         3    0.0000    1.0000          0
+    39    CL44              CL57            4    0.0000    0.9999          0
+    38    CL46              Norway          3    0.0000    0.9999          0
+    37    CL50              CL60            7    0.0000    0.9999          0
+    36    Iran              Saudi Ar        2    0.0000    0.9999        0.1
+    35    Australi          Spain           2    0.0000    0.9999        0.1
+    34    CL48              CL47            7    0.0000    0.9999        0.1
+    33    Indonesi          Turkey          2    0.0000    0.9999        0.1
+    32    Argentin          CL49            3    0.0000    0.9999        0.1
+    31    CL45              CL72            4    0.0000    0.9999        0.1
+    30    CL42              CL34           12    0.0000    0.9998        0.1
+    29    CL32              Thailand        4    0.0000    0.9998        0.1
+    28    CL33              Mexico          3    0.0000    0.9998        0.1
+    27    CL43              CL40            6    0.0000    0.9998        0.1
+    26    CL37              CL41           17    0.0000    0.9997        0.1
+    25    CL38              Switzerl        4    0.0000    0.9997        0.1
+    24    CL29              Poland          5    0.0000    0.9997        0.1
+    23    France            United K        2    0.0000    0.9996        0.1
+    22    CL55              CL30           15    0.0000    0.9996        0.1
+    21    CL26              CL39           21    0.0001    0.9995        0.1
+    20    CL22              CL31           19    0.0001    0.9994        0.2
+    19    CL35              CL28            5    0.0001    0.9993        0.2
+    18    Brazil            Canada          2    0.0001    0.9991        0.2
+    17    CL25              Netherla        5    0.0002    0.9990        0.2
+    16    CL24              CL27           11    0.0002    0.9988        0.3
+    15    CL36              South Ko        3    0.0004    0.9984        0.3
+    14    CL23              Italy           3    0.0005    0.9979        0.4
+    13    CL16              CL17           16    0.0005    0.9974        0.4
+    12    CL20              CL21           40    0.0006    0.9968        0.4
+    11    India             Russia          2    0.0006    0.9962        0.4
+    10    CL18              CL14            5    0.0010    0.9952        0.5
+     9    CL19              CL15            8    0.0013    0.9939        0.6
+     8    CL12              CL13           56    0.0021    0.9918        0.8
+     7    CL10              Germany         6    0.0023    0.9894        0.8
+     6    CL9               CL7            14    0.0093    0.9802        1.7
+     5    CL11              Japan           3    0.0139    0.9663          2
+     4    CL6               CL5            17    0.0221    0.9441        2.6
+     3    China             United S        2    0.0429    0.9012        3.6
+     2    CL8               CL4            73    0.0811    0.8201        4.9
+     1    CL2               CL3            75    0.8201    0.0000       15.6
+
+                                                   The Jenner System               10:27 Tuesday, December 1, 2026     8
+
+
+                                      Cluster Dendrogram
+
+Belarus               .-----------------------X------------------------X
+                                              X------------------------X
+Bulgaria              .-----------------------X                        |
+                                                                       |
+Azerbaijan            .------------------------------------------X     |
+                                                                 X-----X
+Trinidad and Tobago   .------------------------------------------X     X
+                      
+Algeria               
+                      
+Argentina             
+                      
+Australia             
+                      
+Austria               
+                      
+Bangladesh            
+                      
+Belgium               
+                      
+Brazil                
+                      
+Canada                
+                      
+Chile                 
+                      
+China                 
+                      
+Colombia              
+                      
+Croatia               
+                      
+Cyprus                
+                      
+Czech Republic        
+                      
+Denmark               
+                      
+Ecuador               
+                      
+Egypt                 
+                      
+Estonia               
+                      
+Finland               
+                      
+France                
+                      
+Germany               
+                      
+Greece                
+                      
+Hungary               
+                      
+Iceland               
+                      
+India                 
+                      
+Indonesia             
+                      
+Iran                  
+                      
+Iraq                  
+                      
+Ireland               
+                      
+Israel                
+                      
+Italy                 
+                      
+Japan                 
+                      
+Kazakhstan            
+                      
+Kuwait                
+                      
+Latvia                
+                      
+Lithuania             
+                      
+Luxembourg            
+                      
+Macedonia             
+                      
+Malaysia              
+                      
+Mexico                
+                      
+Morocco               
+                      
+Netherlands           
+                      
+New Zealand           
+                      
+Norway                
+                      
+Oman                  
+                      
+Pakistan              
+                      
+Peru                  
+                      
+Philippines           
+                      
+Poland                
+                      
+Portugal              
+                      
+Qatar                 
+                      
+Romania               
+                      
+Russia                
+                      
+Saudi Arabia          
+                      
+Singapore             
+                      
+Slovakia              
+                      
+Slovenia              
+                      
+South Korea           
+                      
+Spain                 
+                      
+Sri Lanka             
+                      
+Sweden                
+                      
+Switzerland           
+                      
+Thailand              
+                      
+Turkey                
+                      
+Turkmenistan          
+                      
+Ukraine               
+                      
+United Arab Emirates  
+                      
+United Kingdom        
+                      
+United States         
+                      
+Uzbekistan            
+                      
+Vietnam               
+
+                      |    .    |    .    |    .    |    .    |    .   |
+                      0                                           0.0198
+                                        Merge Distance                  

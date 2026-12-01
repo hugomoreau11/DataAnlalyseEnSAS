@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-01T10:27:28.169764Z",
+  "_captured_run_id": "r_f5fa5ee24d3d4d9d8b7865f473ab0b16",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 75 observations read from the data set WORK.PIBENERGIE.",
+    "NOTE: PROC CLUSTER: 2 variables clustered using Ward method"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_pib_energie_clusters",
+  "source_file": "pib_energie.sas",
+  "source_blob_sha": "95774804556125d415fe34088203f84f8d50445c",
+  "source_commit": "da2be73b11654c7bc1dadc71f66eb7e09e22ec8d",
+  "notes": "TP on GDP/energy by region: TABULATE, MEANS, SGPLOT boxplots/scatter, FASTCLUS and CLUSTER/TREE (Ward) macros; the INFILE path is replaced by DATALINES holding the 75 rows of pib.energie.data, analysis statements unchanged."
+}

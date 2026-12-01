@@ -1,0 +1,274 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* 1. Charger les données, en modifiant l’échelle de la l’énergie, qu’on préfère mesuré en milliards de tonnes */
+5          /* équivalent pétrole. */
+6          /* DATA pibenergie; */
+7          /* 	INFILE "/chemin/vers/le/fichier/pib.energie.data" DLM = ","; */
+8          /* 	INPUT pays :$20. pib energie zone :$20.; */
+9          /* 	energie = energie / 1000000000; */
+10         /* RUN; */
+11
+12
+13
+14         DATA pibenergie;
+15         	INFILE DATALINES DLM=","; /*1.charger*/
+16         	INPUT pays :$20. pib energie zone :$20.; /*Modifier en miliard*/
+17         	energie =energie / 1000000000;
+18         DATALINES;
+94         ;
+95         RUN;
+NOTE: DATA WORK.PIBENERGIE
+
+NOTE: Processing inline DATALINES (75 lines)
+
+NOTE: The data set WORK.PIBENERGIE has 75 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+96
+97
+98
+99
+100        /* 2. En utilisant la procédure TABULATE, afficher la moyenne des deux variables numériques, selon les zones */
+101        /* géographiques. Faire la même chose en utilisant la procédure MEANS. */
+102        /* PROC TABULATE DATA=pibenergie; */
+103        /* 	CLASS zone; */
+104        /* 	VAR pib energie; */
+105        /* 	TABLE zone, pib*(MEAN) energie*(MEAN); */
+106        /* RUN; */
+107        /* PROC MEANS DATA=pibenergie MEAN; */
+108        /* 	CLASS zone; */
+109        /* 	VAR pib energie; */
+110        /* RUN; */
+111
+112
+113        /* 2. En utilisant la procédure TABULATE, afficher la moyenne des deux variables numériques, selon les zones */
+114        PROC TABULATE data=pibenergie;
+115        	CLASS zone;
+116        	VAR pib energie;
+117        	TABLE zone, (pib energie)*(MEAN); /* N MAX MIN*/
+118        RUN;
+NOTE: PROC TABULATE
+119
+120
+121        PROC MEANS DATA=pibenergie MEAN;
+122        	CLASS zone;
+123        	VAR pib energie;
+124        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+125
+126
+127
+128        /*3. Boite a moustache*/
+129        PROC SGPLOT data= pibenergie;
+130        	VBOX pib / CATEGORY=zone;
+131        RUN;
+NOTE: PROC SGPLOT data=WORK.PIBENERGIE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+132
+133        PROC SGPLOT data=pibenergie;
+134        	VBOX energie / CATEGORY=zone;
+135        RUN;
+NOTE: PROC SGPLOT data=WORK.PIBENERGIE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+136
+137
+138
+139        /*4. Nuage de points*/
+140        PROC SGPLOT data=pibenergie;
+141        	SCATTER x=pib y=energie / DATALABEL=pays;
+142        RUN;
+NOTE: PROC SGPLOT data=WORK.PIBENERGIE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+143
+144        /** 在此基础上变为log轴 */
+145        PROC SGPLOT data=pibenergie;
+146        	SCATTER X=pib Y=energie / DATALABEL=pays;
+147        	XAXIS TYPE=log;
+148        	YAXIS TYPE=log;
+149        RUN;
+NOTE: PROC SGPLOT data=WORK.PIBENERGIE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot3.svg
+150
+151        /* 5. Macro + K-Means*/
+152
+153        %MACRO kmeans (k=2);
+154        	PROC FASTCLUS DATA=pibenergie MAXC=&k MAXITER=10 OUT=km;
+155        		VAR pib energie;
+156        		ID pays;
+157        	RUN;
+158        	PROC SGPLOT DATA=km;
+159        		VBOX pib / CATEGORY=CLUSTER;
+160        	RUN;
+161        	PROC SGPLOT DATA=km;
+162        		VBOX energie / CATEGORY=CLUSTER;
+163        	RUN;
+164        %MEND kmeans;
+165        %kmeans (k=3);
+NOTE: PROC FASTCLUS data=WORK.PIBENERGIE maxclusters=3
+
+NOTE: PROC SGPLOT data=WORK.KM
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot4.svg
+NOTE: PROC SGPLOT data=WORK.KM
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot5.svg
+166
+167
+168        /* 6. Modifier le macro-programme pour que la méthode K-means utilise les données centrées et réduites
+169        (avec la procédure STDIZE). Les boîtes à moustaches doivent afficher les données brutes. */
+170        %MACRO kmeans2 (k=2);
+171        	PROC STDIZE DATA=pibenergie OUT=pibenergie2;
+172        		VAR pib energie;
+173        	RUN;
+174        	PROC FASTCLUS DATA=pibenergie2 MAXC=&k MAXITER=10 OUT=km;
+175        		VAR pib energie;
+176        		ID pays;
+177        	RUN;
+178        	PROC SGPLOT DATA=km;
+179        		VBOX pib / CATEGORY=CLUSTER;
+180        	RUN;
+181        	PROC SGPLOT DATA=km;
+182        		VBOX energie / CATEGORY=CLUSTER;
+183        	RUN;
+184        %MEND kmeans2;
+185        %kmeans2 (k=3);
+NOTE: PROC STDIZE data=WORK.PIBENERGIE
+
+NOTE: PROC STDIZE: Wrote 75 rows to WORK.PIBENERGIE2
+NOTE: PROC FASTCLUS data=WORK.PIBENERGIE2 maxclusters=3
+
+NOTE: PROC SGPLOT data=WORK.KM
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot6.svg
+NOTE: PROC SGPLOT data=WORK.KM
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot7.svg
+186
+187        /* 7. Donner une interprétation de chacun des clusters obtenus. */
+188        /* Sans centrer et réduire les données, en trois clusters, on trouve :
+189           - un cluster avec une seule instance, à la consommation d'énergie très élevée et le PIB assez élevé (les USA) ;
+190           - un cluster à la consommation d'énergie moyenne et au PIB élevé ;
+191           - un cluster à consommation d'énergie faible et au PIB faible.
+192           En centrant et en réduisant les données, on trouve les USA, la Chine et les autres pays. */
+193
+194        /* 8. Faire le même travail (questions 5 à 7) avec le méthode de Ward. */
+195        %MACRO ward (k=2);
+196        	PROC CLUSTER DATA=pibenergie METHOD=WARD OUTTREE=tree;
+197        		VAR pib energie;
+198        		ID pays;
+199        	RUN;
+200        	PROC TREE DATA=tree NCLUSTERS=&k OUT=ward;
+201        		ID pays;
+202        	RUN;
+203        	PROC SORT DATA=ward OUT=ward;
+204        		BY pays;
+205        	RUN;
+206        	DATA fusion;
+207        		MERGE pibenergie ward;
+208        		BY pays;
+209        	RUN;
+210        	PROC SGPLOT DATA=fusion;
+211        		VBOX pib / CATEGORY=CLUSTER;
+212        	RUN;
+213        	PROC SGPLOT DATA=fusion;
+214        		VBOX energie / CATEGORY=CLUSTER;
+215        	RUN;
+216        %MEND ward;
+217        %ward (k=3);
+NOTE: PROC CLUSTER data=WORK.PIBENERGIE method=Ward
+
+NOTE: ODS plot written: ./ods_output/cluster_dendrogram.svg
+NOTE: PROC CLUSTER ODS Graphics generated.
+NOTE: PROC CLUSTER: 2 variables clustered using Ward method
+NOTE: PROC TREE data=WORK.TREE
+
+NOTE: PROC TREE dendrogram SVG generated.
+NOTE: PROC SORT data=WORK.WARD
+
+NOTE: There were 75 observations read from the data set WORK.WARD.
+NOTE: The data set WORK.WARD has 75 observations and 3 variables.
+NOTE: PROC SORT statement used.
+NOTE: DATA WORK.FUSION
+
+
+NOTE: There were 75 observations read from the data set WORK.PIBENERGIE.
+NOTE: There were 75 observations read from the data set WORK.WARD.
+NOTE: The data set WORK.FUSION has 75 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SGPLOT data=WORK.FUSION
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot8.svg
+NOTE: PROC SGPLOT data=WORK.FUSION
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot9.svg
+218        %MACRO ward2 (k=2);
+219        	PROC STDIZE DATA=pibenergie OUT=pibenergie2;
+220        		VAR pib energie;
+221        	RUN;
+222        	PROC CLUSTER DATA=pibenergie2 METHOD=WARD OUTTREE=tree;
+223        		VAR pib energie;
+224        		ID pays;
+225        	RUN;
+226        	PROC TREE DATA=tree NCLUSTERS=&k OUT=ward;
+227        		ID pays;
+228        	RUN;
+229        	PROC SORT DATA=ward OUT=ward;
+230        		BY pays;
+231        	RUN;
+232        	DATA fusion;
+233        		MERGE pibenergie ward;
+234        		BY pays;
+235        	RUN;
+236        	PROC SGPLOT DATA=fusion;
+237        		VBOX pib / CATEGORY=CLUSTER;
+238        	RUN;
+239        	PROC SGPLOT DATA=fusion;
+240        		VBOX energie / CATEGORY=CLUSTER;
+241        	RUN;
+242        %MEND ward2;
+243        %ward2 (k=3);
+NOTE: PROC STDIZE data=WORK.PIBENERGIE
+
+NOTE: PROC STDIZE: Wrote 75 rows to WORK.PIBENERGIE2
+NOTE: PROC CLUSTER data=WORK.PIBENERGIE2 method=Ward
+
+NOTE: ODS plot written: ./ods_output/cluster_dendrogram.svg
+NOTE: PROC CLUSTER ODS Graphics generated.
+NOTE: PROC CLUSTER: 2 variables clustered using Ward method
+NOTE: PROC TREE data=WORK.TREE
+
+NOTE: PROC TREE dendrogram SVG generated.
+NOTE: PROC SORT data=WORK.WARD
+
+NOTE: There were 75 observations read from the data set WORK.WARD.
+NOTE: The data set WORK.WARD has 75 observations and 3 variables.
+NOTE: PROC SORT statement used.
+NOTE: DATA WORK.FUSION
+
+
+NOTE: There were 75 observations read from the data set WORK.PIBENERGIE.
+NOTE: There were 75 observations read from the data set WORK.WARD.
+NOTE: The data set WORK.FUSION has 75 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SGPLOT data=WORK.FUSION
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot10.svg
+NOTE: PROC SGPLOT data=WORK.FUSION
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot11.svg
+244        /* Sur les données brutes, on trouve des clusters similaires à ceux de K-means
+245           Sur les données centrées-réduites, on trouve un cluster avec la Chine et les USA, et deux autres clusters :
+246           - un cluster avec des pays à la consommation d'énergie et au PIB faibles ;
+247           - un cluster avec des pays à la consommation d'énergie et au PIB moyens. */
